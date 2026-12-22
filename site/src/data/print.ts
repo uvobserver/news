@@ -48,6 +48,12 @@ export type PrintEdition = {
   buy?: string;
 };
 
+/**
+ * Show the "UV Observer Distro Boxes" map and list on the In Print page.
+ * Off while the box locations are being decided (Dec 22, 2026); turn back on once DISTRIBUTION_BOXES is updated.
+ */
+export const SHOW_DISTRO_BOXES = false;
+
 export const PRINT_EDITIONS: PrintEdition[] = [
   {
     title: 'UV Observer 2026 Year in Review', date: '2026-12-17', dateLabel: 'Winter 2026–27', pages: 4, ar: 2275 / 2350,

@@ -3,14 +3,14 @@ import Base from '../layouts/Base.astro';
 import { Headline, Kicker } from '../ds';
 import { Photo } from '../components/Photo';
 import { BoxMap } from '../components/islands/BoxMap';
-import { BOX_PHOTOS, DISTRIBUTION_BOXES, PRINT_EDITIONS, UPPER_VALLEY_VIEW } from '../data/print';
+import { BOX_PHOTOS, DISTRIBUTION_BOXES, PRINT_EDITIONS, SHOW_DISTRO_BOXES, UPPER_VALLEY_VIEW } from '../data/print';
 import { placeBoxes } from '../lib/geocode';
 import { formatDate } from '../data';
 import { url } from '../lib/urls';
 import { HOST_FORM_URL } from '../lib/links';
 import { embeddableFormUrl } from '../lib/googleForm';
 
-const pins = await placeBoxes(DISTRIBUTION_BOXES);
+const pins = SHOW_DISTRO_BOXES ? await placeBoxes(DISTRIBUTION_BOXES) : [];
 const hostFormEmbed = await embeddableFormUrl(HOST_FORM_URL);
 const boxesByTown = Object.entries(
   DISTRIBUTION_BOXES.reduce<Record<string, typeof DISTRIBUTION_BOXES>>((acc, b) => ((acc[b.town] ??= []).push(b), acc), {}),
@@ -24,6 +24,7 @@ const boxesByTown = Object.entries(
       <p class="inprint__intro">Periodic print editions of this peculiar periodical are distributed for free by Newsies to select Upper Valley locations. <a href="#host">Fill out this form</a> for the next delivery.</p>
     </div>
 
+    {SHOW_DISTRO_BOXES && (
     <section class="inprint__boxes" aria-labelledby="boxes-heading">
       <div class="inprint__map">
         <BoxMap client:visible boxes={pins} center={UPPER_VALLEY_VIEW} />
@@ -48,6 +49,7 @@ const boxesByTown = Object.entries(
         )}
       </div>
     </section>
+    )}
 
     <section class="inprint__sightings" aria-labelledby="sightings-heading">
     <h2 id="sightings-heading" class="inprint__label">Past Upper Valley Observer Sightings</h2>
