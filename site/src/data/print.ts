@@ -31,6 +31,8 @@ export const BOX_PHOTOS: { src: string; caption: string; alt: string }[] = [
 
 export type PrintEdition = {
   title: string;
+  /** Edition name printed on the front page strip (e.g. "City Edition"). */
+  edition?: string;
   /** ISO date of the issue. */
   date: string;
   /** Link to a PDF of the issue (files live in /public/print). */
@@ -38,12 +40,77 @@ export type PrintEdition = {
   /** Cover image under /public. */
   cover?: string;
   pages?: number;
+  /**
+   * Headlines in this issue, as they appear on the site (case and punctuation don't need to match).
+   * The first is the lead story on the homepage. Stories in the current issue are free to read;
+   * every other story is part of the pay-if-you-want archive.
+   */
+  stories?: string[];
 };
 
 export const PRINT_EDITIONS: PrintEdition[] = [
-  { title: 'UV Observer Print Edition', date: '2025-04-01', pages: 4, pdf: '/print/uv-observer-2025-04-01.pdf', cover: '/assets/print/cover-2025-04-01.jpg' },
+  {
+    title: 'UV Observer Print Edition', edition: 'City Edition', date: '2025-04-01', pages: 4,
+    pdf: '/print/uv-observer-2025-04-01.pdf', cover: '/assets/print/cover-2025-04-01.jpg',
+    stories: [
+      "City Determines How To Use Common Sense",
+      "Both Lanes Of Rapidly Merging Traffic Confident That Yield Sign Is Meant For Other Lane",
+      "Miracle Mile Neither Miracle Nor Mile",
+      "MONTESSORI DRIVERS’ ED SCHOOL ENCOURAGES STUDENTS TO FIND THEIR OWN RULES OF THE ROAD; FOUR DEAD",
+      "Regional Labor Shortage Leaves Horny Housewives Waiting Months For Pool Boy, Pizza Delivery Guy",
+      "Closure Of Lyme-Thetford Bridge To Prove If Lyme Residents Can Really Walk On Water",
+      "Coffee Place Doesn't Open Until 9am",
+      "Solar Panel Approval Process Requires Four Trees Worth Of Paperwork",
+      "Entire Ramunto’s Full Of Dads Whose Wives Are Out Of Town",
+      "Email Finds Man Well, As Hoped",
+      "Town’s Internet Commenters Convene To Form A More Perfect Local Government",
+      "City Rules City Rules Rule City",
+      "Planning Department Cites Frank Lloyd Wright's Fallingwater For Improper Setback From Wetland",
+      "Man Going To Be Late Because Every Asshole In Front Of Him Insisting On Driving Speed Limit",
+      "VTrans, NH DOT Issue Joint Guidance On How To Safely Cut Off Out-of-State Drivers Who Think They Own The Whole Goddamn Road",
+      "Employee Who Gets Paid By Taxpayers Whether They Do Their Job Or Not Can’t Believe You’re Frustrated By The Actions They Took To Prevent Your Business From Succeeding",
+      "New Mental Health Drive-Thru Clinic Offers A Pillow You Can Scream Into For $5 On The Way To Work",
+      "Dad Still Calls It Foodstop",
+      "DHMC Study: Norwich Citizens Suffer Highest Rates Of Arthritis Due To Excessive Hand-Wringing",
+      "Townspeople Object To New Town Manager Being Paid Enough To Put Up With Them",
+      "Lesser Grocery Store Has Better Snacks",
+      "Local Pharmacist Keeps Condoms Behind Counter So She Can Keep Tabs On Who Fuckin’",
+      "Planning Department Chagrined To Admit They Designed $4 Million Roundabout Upside Down",
+      "Traditional Cuisine Of New Jersey Diaspora Opens Next To Vape Shop",
+      "Mom Out Of Very Specific Dairy Product Only She Likes",
+      "Scientists No Closer To Determining Correct Quantity Of Pizza For Large Group",
+      "Blundstone Renews Exclusive Shoe Deal With Vermonty Moms",
+      "Unsuspecting Parents Never Thought Their Child Would Get Hooked On Trombone",
+      "Weathervane Seagulls, New Carwash Form Symbiotic Relationship",
+      "“Live Free Or Die” State Can Not Figure Out How To Regulate Non-Deadly Drug",
+      "Planning Department Struggling To Solve Housing Crisis It Caused",
+      "Town Planners Experiment With New Way To Make Traffic Worse",
+      "Man About To Drive Over Ledyard Bridge Will Have To Call You Right Back",
+      "Antique People Attend Antique Show",
+      "Take-out Food Buckled Into Car Seat With More Care Than Child",
+      "Improved Crosswalk Helps Dartmouth Students Learn To Expect Society To Yield To Them",
+      "Hartford Finally Paints New Bike Lane In Middle Of I-89",
+      "Man Who Needs To Get Stoned, Get Windshield Fixed, Can’t Believe His Luck",
+      "Car Secretly Likes It When You Rub Wet Fingertip On Its Backup Camera",
+      "New Law Would Legalize Throwing Rocks Smaller Than A Nickel At Cybertruck",
+      "Dog Listserv’d For Being Dog",
+      "Yelp Ranks Day-Old Sushi From A Gas Station As 7th Best Lunch Option In Upper Valley",
+      "City Officials Successfully Defend City From Proposed Improvement",
+      "Whataboutism Village Residential Development Opens After Eleven Years Of Community Input, Planning Approvals, And Administrative Delays",
+      "Meditation Taking Too Fucking Long",
+      "DIRECT DESCENDANT OF THE BIGGEST ASSHOLE ABOARD THE MAYFLOWER OPPOSED TO IMMIGRATION",
+      "City That Depends Almost Entirely Upon Property Taxes To Fund City Budget Takes Weird Pride In Making It Hard To Grow Tax Base",
+      "Dartmouth Health CEO Wonders Aloud If They Could Save Money By Cutting Entire Anesthesiology Department",
+    ],
+  },
   { title: 'UV Observer Print Edition', date: '2023-04-01', pages: 4, pdf: '/print/uv-observer-2023-04-01.pdf', cover: '/assets/print/cover-2023-04-01.jpg' },
 ];
+
+/**
+ * The issue the homepage leads with: the newest edition that has a story list.
+ * To switch to a new issue, add it to the top of PRINT_EDITIONS with its `stories`.
+ */
+export const CURRENT_ISSUE: PrintEdition = PRINT_EDITIONS.find(e => e.stories?.length) ?? PRINT_EDITIONS[0];
 
 /** Initial map view: the Upper Valley, centered between Lebanon, Hanover and White River Junction. */
 export const UPPER_VALLEY_VIEW = { lat: 43.66, lng: -72.28, zoom: 11 };

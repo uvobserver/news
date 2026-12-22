@@ -427,3 +427,70 @@ a.infocus__item:hover .infocus__itemTitle { text-decoration: underline; }
   .storymain h1, .storymain h2 { font-size: 21pt !important; line-height: 1.04 !important; }
   .storyimg { width: 100% !important; height: 4.6in !important; object-fit: contain; object-position: top center; }
 }
+
+/* ── Current issue strip (homepage) ───────────────────────────── */
+.issuebar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; padding: 10px 0; margin-bottom: 20px; border-top: var(--rule-thin) solid var(--ink-900); border-bottom: var(--rule-thin) solid var(--ink-900); }
+.issuebar__label { font-family: var(--font-display); font-size: var(--text-kicker); font-weight: var(--weight-black); text-transform: uppercase; letter-spacing: var(--tracking-kicker); color: var(--brand-primary); }
+.issuebar__name { font-family: var(--font-body); font-weight: 600; font-size: 17px; color: var(--text-headline); }
+.issuebar__date { font-family: var(--font-body); font-style: italic; font-size: 15px; color: var(--text-muted); }
+.issuebar__links { margin-left: auto; display: flex; gap: 16px; font-family: var(--font-display); font-size: 12px; font-weight: 700; }
+.issuebar__links a { color: var(--brand-secondary); }
+.issuebar__links a:hover { text-decoration: underline; }
+
+.issuemore { margin-top: 28px; border-top: var(--rule-thin) solid var(--border-default); padding-top: 14px; }
+.issuemore__list { list-style: none; margin: 12px 0 0; padding: 0; columns: 2; column-gap: 32px; }
+.issuemore__list li { break-inside: avoid; padding: 7px 0; border-bottom: var(--rule-thin) solid var(--border-default); }
+.issuemore__list a { font-family: var(--font-display); font-weight: 800; font-size: 14px; line-height: 1.25; color: var(--text-headline); display: block; }
+.issuemore__list a:hover { color: var(--brand-primary); }
+.issuemore__tag { display: block; font-size: 10px; font-weight: 800; letter-spacing: var(--tracking-kicker); text-transform: uppercase; color: var(--text-muted); margin-bottom: 2px; }
+.thumbRow__date { font-family: var(--font-body); font-style: italic; font-size: 13px; color: var(--text-muted); }
+
+/* ── Pay-if-you-want archive gate ─────────────────────────────── */
+.gateMeter { font-family: var(--font-body); font-style: italic; font-size: 14px; color: var(--text-muted); margin: 6px 0 12px; }
+.gate { background: var(--paper-000); border-top: var(--rule-thick) solid var(--brand-primary); box-shadow: 0 -6px 24px rgba(22, 21, 19, 0.14); padding: 18px 22px 20px; max-width: 640px; }
+.gate__kicker { font-family: var(--font-display); font-size: var(--text-kicker); font-weight: var(--weight-black); text-transform: uppercase; letter-spacing: var(--tracking-kicker); color: var(--brand-primary); }
+.gate__head { font-family: var(--font-display); font-weight: var(--weight-black); font-size: 26px; line-height: var(--leading-tight); color: var(--text-headline); margin: 4px 0 8px; outline: none; }
+.gate__body { font-family: var(--font-body); font-size: 16px; line-height: 1.45; color: var(--text-body); margin: 0 0 14px; }
+.gate__actions { display: flex; flex-direction: column; gap: 10px; }
+.gate__pay, .gate__free { display: block; text-align: center; font-family: var(--font-display); font-weight: var(--weight-black); text-transform: uppercase; letter-spacing: 0.04em; border-radius: var(--radius-sm); padding: 13px 16px; cursor: pointer; line-height: 1.2; }
+.gate__pay { background: var(--brand-primary); color: #fff; font-size: 16px; border: 2px solid var(--brand-primary); }
+.gate__pay:hover { background: var(--brand-primary-hover); }
+.gate__pay.is-unavailable { opacity: 0.45; cursor: not-allowed; }
+.gate__free { background: #fff; color: var(--brand-secondary); border: 2px solid var(--brand-secondary); font-size: 13px; }
+.gate__free:hover { background: var(--blue-100); }
+.gate__email { margin-top: 16px; padding-top: 12px; border-top: var(--rule-thin) solid var(--border-default); }
+.gate__email label { display: block; font-family: var(--font-display); font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
+.gate__emailRow { display: flex; gap: 8px; }
+.gate__emailRow input { flex: 1; min-width: 0; font: 15px var(--font-body); padding: 8px 10px; border: var(--rule-thin) solid var(--ink-300); border-radius: var(--radius-sm); }
+.gate__emailRow button { font-family: var(--font-display); font-weight: 800; font-size: 13px; padding: 8px 14px; background: var(--ink-900); color: #fff; border: 0; border-radius: var(--radius-sm); cursor: pointer; }
+.gate__emailDone { font-family: var(--font-body); font-style: italic; margin: 0; }
+.gate__back { display: inline-block; margin-top: 14px; font-family: var(--font-display); font-size: 13px; font-weight: 700; color: var(--brand-secondary); }
+
+/* Story page out of free stories: page blurred behind a centered gate. */
+.gateScrim { position: fixed; inset: 0; z-index: 50; background: rgba(255, 255, 255, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
+.gate--overlay { width: 100%; box-shadow: 0 10px 40px rgba(22, 21, 19, 0.25); }
+.is-gated .storymain h1, .is-gated .storyimg, .is-gated .storygrid > :not(.storymain), .is-gated .ticker { filter: blur(10px); pointer-events: none; user-select: none; }
+.is-gated body { overflow: hidden; }
+
+/* Archive pages: first 12 cards clear (ARCHIVE_PREVIEW_COUNT), the rest blurred, gate pinned to the bottom. */
+.is-archive-gated .results > a:nth-child(n + 13) { filter: blur(8px); pointer-events: none; user-select: none; }
+.is-archive-gated .gate:not(.gate--overlay) { position: fixed; z-index: 40; left: 50%; bottom: 0; transform: translateX(-50%); width: min(640px, 100%); }
+
+.is-archive-gated .gate:not(.gate--overlay) { width: min(760px, 100%); padding: 14px 20px 16px; }
+.gate:not(.gate--overlay) .gate__head { font-size: 22px; margin-bottom: 4px; }
+.gate:not(.gate--overlay) .gate__body { font-size: 15px; margin-bottom: 12px; }
+.gate:not(.gate--overlay) .gate__email { display: none; }
+@media (min-width: 700px) {
+  .gate:not(.gate--overlay) .gate__actions { flex-direction: row; }
+  .gate:not(.gate--overlay) .gate__pay { flex: 0 0 auto; }
+  .gate:not(.gate--overlay) .gate__free { flex: 1; }
+}
+@media (max-width: 860px) {
+  .issuebar__links { margin-left: 0; width: 100%; }
+  .issuemore__list { columns: 1; }
+}
+@media (max-width: 560px) {
+  .gate { padding: 14px 16px 16px; }
+  .gate__head { font-size: 22px; }
+}
+@media print { .gate, .gateScrim, .gateMeter { display: none !important; } }

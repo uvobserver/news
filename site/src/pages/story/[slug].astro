@@ -3,7 +3,8 @@ import Base from '../../layouts/Base.astro';
 import { Headline, Kicker } from '../../ds';
 import { RelatedArticles } from '../../components/islands/RelatedArticles';
 import { PrintButton } from '../../components/islands/PrintButton';
-import { ARCHIVE } from '../../data';
+import { ARCHIVE, FREE_STORY_IDS } from '../../data';
+import { ArchiveGate } from '../../components/islands/ArchiveGate';
 import StoreSidebar from '../../components/StoreSidebar.astro';
 import type { Story } from '../../data/types';
 import { url } from '../../lib/urls';
@@ -14,6 +15,7 @@ export function getStaticPaths() {
 
 const { story } = Astro.props as { story: Story };
 const shareUrl = new URL(url.story(story), Astro.site).href;
+const isFree = FREE_STORY_IDS.includes(story.id);
 const description = `${story.tag}. Unreal Coverage of the Upper Valley.`;
 ---
 <Base title={story.title} description={description} image={story.photo} section="story" ogType="article">
@@ -27,6 +29,7 @@ const description = `${story.tag}. Unreal Coverage of the Upper Valley.`;
       <article class="storymain">
         <a class="plainlink" href={url.archive(story.tag)}><Kicker color={story.kickerColor}>{story.tag}</Kicker></a>
         <Headline level="xl" as="h1">{story.title}</Headline>
+        <ArchiveGate client:load mode="story" storyId={story.id} free={isFree} />
         <img class="storyimg" src={story.photo} alt={story.title} width={1100} height={Math.round(1100 / story.ar)} />
         <div class="share noprint">
           <span class="share__label">Share</span>

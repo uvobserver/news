@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { Headline, Kicker } from '../ds';
 import { ArchiveResults } from './islands/Archive';
+import { ArchiveGate } from './islands/ArchiveGate';
 import { ARCHIVE, ARCHIVE_TAGS } from '../data';
 import { url } from '../lib/urls';
 
@@ -31,5 +32,6 @@ const count = (t: string) => (t === 'All' ? ARCHIVE.length : ARCHIVE.filter(s =>
       </nav>
       <ArchiveResults client:load tag={tag} />
     </div>
+    <ArchiveGate client:load mode="archive" />
   </div>
 </Base>

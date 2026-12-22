@@ -53,6 +53,20 @@ forwarded to the new paths. Every page has a title, description, canonical URL a
 - Product changes appear on the next build. To rebuild on every change, add a Cloudflare Pages deploy hook and
   point a Shopify product-update webhook at it.
 
+## Homepage = current issue, archive = pay if you want
+- The homepage leads with the newest print edition in `src/data/print.ts` that has a `stories` list
+  (`CURRENT_ISSUE`): its first story is the lead, the next three follow, the rest are listed under
+  "More in This Issue". New issue: add it to the top of `PRINT_EDITIONS` with its headlines in `stories`.
+- The sidebar shows stories posted since that issue and seasonal picks from past years (they change daily).
+- Free to read: the current issue, everything since it, and the seasonal picks (`FREE_STORY_IDS`).
+  Any other story uses a meter of 3 free stories per 30 days, then shows the gate. The archive list shows
+  12 stories, then blurs the rest behind the gate.
+- Honor system, stored in the reader's browser (`src/lib/access.ts`). Story HTML stays complete, so search
+  engines and shared links are unaffected.
+- Settings and every word on the gate: `src/data/paywall.ts`. Paste the Stripe Payment Link
+  ("customers choose what to pay") into `STRIPE_PAY_WHAT_YOU_WANT_URL`, and set its after-payment redirect
+  to `https://www.uvobserver.com/?archive=paid`, which unlocks the archive in that browser.
+
 ## Not wired yet
 - **Newsletter:** the email form posts to Substack's embed endpoint in a new tab (`SUBSTACK_SUBSCRIBE_ACTION`);
   verify against the live publication.

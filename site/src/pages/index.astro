@@ -7,9 +7,10 @@ import { Carousel } from '../components/islands/Carousel';
 import { BlotterPanel, ForumPanel } from '../components/islands/Panels';
 import { OldLinkRedirect } from '../components/islands/OldLinkRedirect';
 import {
-  ARCHIVE, TAG_SLUGS, LEAD_STORY, RECENT_STORIES, RECYCLED, MOST_READ, TOPIC_COLUMNS,
-  IN_DEPTH, CITY_LONGFORM, CITY_BRIEFS, IN_FOCUS, IG_TILES,
+  ARCHIVE, TAG_SLUGS, LEAD_STORY, RECENT_STORIES, RECYCLED, SINCE_ISSUE, SEASONAL, ISSUE_MORE, ISSUE_STORIES,
+  TOPIC_COLUMNS, IN_DEPTH, CITY_LONGFORM, CITY_BRIEFS, IN_FOCUS, IG_TILES, formatDate,
 } from '../data';
+import { CURRENT_ISSUE } from '../data/print';
 import { url } from '../lib/urls';
 import { loadShop } from '../data/shop';
 import { INSTAGRAM_URL } from '../lib/links';
@@ -20,11 +21,24 @@ const { featured, live: shopLive } = await loadShop();
 const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9]/g, '');
 const storyByTitle = (t: string) => ARCHIVE.find(s => norm(s.title) === norm(t));
 const oldStoryLinks = Object.fromEntries(ARCHIVE.map(s => [s.id, url.story(s)]));
+const issueDate = formatDate(CURRENT_ISSUE.date);
 const oldTagLinks = Object.fromEntries([['All', '/archive/'], ...[...TAG_SLUGS].map(([t, slug]) => [t, `/archive/${slug}/`])]);
 ---
 <Base section="home">
   <OldLinkRedirect client:load stories={oldStoryLinks} tags={oldTagLinks} />
   <div class="home">
+    {/* The current print issue, as the front page. */}
+    <div class="fullrow issuebar">
+      <div class="issuebar__label">Current Issue</div>
+      <div class="issuebar__name">{CURRENT_ISSUE.edition ?? CURRENT_ISSUE.title}</div>
+      <div class="issuebar__date">{issueDate}{CURRENT_ISSUE.pages ? ` · ${CURRENT_ISSUE.pages} pages` : ''}{ISSUE_STORIES.length ? ` · ${ISSUE_STORIES.length} stories` : ''}</div>
+      <div class="issuebar__links">
+        {CURRENT_ISSUE.pdf && <a href={CURRENT_ISSUE.pdf} target="_blank" rel="noopener">Print edition (PDF)</a>}
+        <a href={url.inPrint}>Past issues</a>
+        <a href={url.archive()}>Archive</a>
+      </div>
+    </div>
+
     {/* Above the fold: lead story | Recycled Content + Support */}
     <a class="plainlink lead" href={url.story(LEAD_STORY)}>
       <Photo className="lead__photo" src={LEAD_STORY.photo} ar={LEAD_STORY.ar} />
@@ -71,18 +85,44 @@ const oldTagLinks = Object.fromEntries([['All', '/archive/'], ...[...TAG_SLUGS].
           <StoryText story={s} level="lg" />
         </a>
       ))}
+      {ISSUE_MORE.length > 0 && (
+        <section class="issuemore" aria-label="More in this issue">
+          <Kicker>More in This Issue</Kicker>
+          <ul class="issuemore__list">
+            {ISSUE_MORE.map(s => (
+              <li><a class="plainlink" href={url.story(s)}><span class="issuemore__tag">{s.tag}</span>{s.title}</a></li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
 
     <div class="sidecol">
-      <Kicker>Most Read</Kicker>
+      {SINCE_ISSUE.length > 0 && <>
+      <Kicker>Since the Last Issue</Kicker>
       <div class="thumbList">
-        {MOST_READ.map(s => (
+        {SINCE_ISSUE.map(s => (
           <a class="plainlink thumbRow" href={url.story(s)}>
             <Photo src={s.photo} width="110px" ar={s.ar} />
             <Headline level="md">{s.title}</Headline>
           </a>
         ))}
       </div>
+      </>}
+      {SEASONAL.length > 0 && <div style="margin-top:32px;">
+        <Kicker color="secondary">This Time of Year</Kicker>
+        <div class="thumbList">
+          {SEASONAL.map(s => (
+            <a class="plainlink thumbRow" href={url.story(s)}>
+              <Photo src={s.photo} width="110px" ar={s.ar} />
+              <div class="thumbRow__text">
+                <Headline level="sm">{s.title}</Headline>
+                <span class="thumbRow__date">{s.displayDate}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>}
       <div style="margin-top:32px;">
         <Kicker>Follow @uvobserver</Kicker>
         <div class="igGrid">
