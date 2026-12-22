@@ -14,6 +14,17 @@ export function StoryText({ story, level }: { story: Story; level: 'xl' | 'lg' }
   );
 }
 
+/** A story in the Recent News strip: photo, section and headline. */
+export function NewsCard({ story, href }: { story: Story; href: string }) {
+  return (
+    <a className="plainlink card card--news" href={href}>
+      <Photo className="card__photo" src={story.photo} ar={story.ar} />
+      <Kicker color={story.kickerColor} size={11}>{story.tag}</Kicker>
+      <Headline level="sm">{story.title}</Headline>
+    </a>
+  );
+}
+
 export function FeatureCard({ item }: { item: Feature }) {
   return (
     <MaybeLink className="card" link={item.link}>

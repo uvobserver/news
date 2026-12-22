@@ -20,6 +20,8 @@ export const YIR = {
    */
   landing: true,
   storageKey: 'uvo-landing-2026-yir',
+  /** Link beside the masthead on every page, one entry per line (as on the printed front page). */
+  navLabel: ['2026 Year', 'In Review'],
   /** Button and link labels on the landing page (placeholders; reword freely). */
   labels: {
     enter: 'Continue to uvobserver.com',

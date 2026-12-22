@@ -21,7 +21,7 @@ export const DISTRIBUTION_BOXES: DistributionBox[] = [
   { name: '57 Main Street', street: '57 Main Street', town: 'West Lebanon', state: 'NH', zip: '03784' },
 ];
 
-/** Photos of boxes in the wild, shown as a strip under the In Print intro. */
+/** Photos of boxes in the wild, shown under the heading "Past Upper Valley Observer Sightings". */
 export const BOX_PHOTOS: { src: string; caption: string; alt: string }[] = [
   { src: '/assets/boxes/dan-and-whits.jpg', caption: "Dan & Whit's, Norwich", alt: "Red UV Observer box outside Dan & Whit's in Norwich" },
   { src: '/assets/boxes/luckys-coffee-garage.jpg', caption: "Lucky's Coffee Garage, Lebanon", alt: "Red UV Observer box outside Lucky's Coffee Garage in Lebanon" },
@@ -38,9 +38,19 @@ export type PrintEdition = {
   /** Cover image under /public. */
   cover?: string;
   pages?: number;
+  /** Shown instead of the date when the issue goes by a season (e.g. "Winter 2026–27"). */
+  dateLabel?: string;
+  /** Cover aspect ratio (w/h) when it isn't the broadsheet shape. */
+  ar?: number;
+  /** A page on this site for reading the issue; the cover links there instead of the PDF. */
+  read?: string;
 };
 
 export const PRINT_EDITIONS: PrintEdition[] = [
+  {
+    title: 'UV Observer 2026 Year in Review', date: '2026-12-17', dateLabel: 'Winter 2026–27', pages: 4, ar: 2275 / 2350,
+    pdf: '/year-in-review/uv-observer-2026-year-in-review.pdf', cover: '/assets/print/cover-2026-year-in-review.jpg', read: '/year-in-review/',
+  },
   { title: 'UV Observer Print Edition', date: '2025-04-01', pages: 4, pdf: '/print/uv-observer-2025-04-01.pdf', cover: '/assets/print/cover-2025-04-01.jpg' },
   { title: 'UV Observer Print Edition', date: '2023-04-01', pages: 4, pdf: '/print/uv-observer-2023-04-01.pdf', cover: '/assets/print/cover-2023-04-01.jpg' },
 ];

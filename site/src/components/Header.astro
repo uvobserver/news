@@ -5,14 +5,18 @@ import { Signup } from './islands/Signup';
 import { Cart } from './islands/Cart';
 import { url, type NavSection } from '../lib/urls';
 import { INSTAGRAM_URL, SUBSTACK_URL } from '../lib/links';
+import { YIR } from '../data/yearInReview';
 
 interface Props { section: NavSection; activeTag?: string }
 const { section, activeTag } = Astro.props;
 const chip = (on: boolean) => `navchip${on ? ' is-active' : ''}`;
 ---
-<a class="masthead" href={url.home}>
-  <img src="/assets/logo-with-subhead.png" width="3471" height="723" alt="The UV Observer — Unreal Coverage of the Upper Valley, Published Occasionally" />
-</a>
+<div class="mastrow">
+  <a class="mastrow__issue noprint" href={YIR.path}>{YIR.navLabel.map(line => <span>{line}</span>)}</a>
+  <a class="masthead" href={url.home}>
+    <img src="/assets/logo-with-subhead.png" width="3471" height="723" alt="The UV Observer — Unreal Coverage of the Upper Valley, Published Occasionally" />
+  </a>
+</div>
 <Rule weight="thick" />
 <nav class="nav noprint" aria-label="Main">
   <div class="nav__chips">

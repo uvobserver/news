@@ -52,9 +52,10 @@ export const STORY_BY_ID = new Map(ARCHIVE.map(s => [s.id, s]));
 export const ARCHIVE_TAGS = ['All', ...Array.from(new Set(ARCHIVE.map(s => s.tag))).sort()];
 export const TAG_SLUGS = new Map(ARCHIVE_TAGS.filter(t => t !== 'All').map(t => [t, slugify(t)]));
 
-const HOME_STORIES = ARCHIVE.slice(0, 4);
+/** Lead story plus the Recent News strip (the next 10 newest). */
+const HOME_STORIES = ARCHIVE.slice(0, 11);
 export const LEAD_STORY = HOME_STORIES[0];
-export const RECENT_STORIES = HOME_STORIES.slice(1, 4);
+export const RECENT_STORIES = HOME_STORIES.slice(1);
 
 const SEASON_KEYWORDS: Record<number, string[]> = {
   1: ['snow', 'ice', 'winter', 'new year', 'resolution', 'plow', 'january', 'cold'],
@@ -116,12 +117,6 @@ const ON_HOME = new Set([...USED_TITLES, ...TOPIC_COLUMNS.flatMap(c => c.items.m
 
 /** Stories not shown anywhere on the homepage; the Microfiche ticker draws from these. */
 export const DEEP_CUTS = ARCHIVE.filter(s => !ON_HOME.has(s.title));
-
-/**
- * "Follow @uvobserver" tiles: the newest posts not already on the homepage (every story is an Instagram
- * post), using the site's own copies of the images so nothing depends on Squarespace's image servers.
- */
-export const IG_TILES = DEEP_CUTS.slice(0, 3);
 
 export function shuffled<T>(list: readonly T[]): T[] {
   const a = list.slice();

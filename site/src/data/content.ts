@@ -183,7 +183,7 @@ export const ARCHIVE_RAW: RawStory[] = [
 {id:'258',title:"Hartford Finally Paints New Bike Lane In Middle Of I-89",date:'2024-12-11',tag:"Hartford",photo:'/assets/uvo/crop/258.jpg',ar:1},
 {id:'259',title:"Lebanon To Bet It All On Red At New Casino In Desperate Attempt To Balance Budget",date:'2024-12-12',tag:"Lebanon",photo:'/assets/uvo/full/259.jpg',ar:1},
 {id:'260',title:"Man Who Needs To Get Stoned, Get Windshield Fixed, Can’t Believe His Luck",date:'2024-12-20',tag:"Cannabis",photo:'/assets/uvo/full/260.jpg',ar:1},
-{id:'261',title:"a Stoned Santa Has To Check List Thrice",date:'2024-12-24',tag:"Winter",photo:'/assets/uvo/full/261.jpg',ar:1},
+{id:'261',title:"Stoned Santa Has To Check List Thrice",date:'2024-12-24',tag:"Winter",photo:'/assets/uvo/full/261.jpg',ar:1},
 {id:'262',title:"Car Secretly Likes It When You Rub Wet Fingertip On Its Backup Camera",date:'2025-01-08',tag:"Transportation",photo:'/assets/uvo/full/262.jpg',ar:1},
 {id:'263',title:"So-Called Speakeasy Has Marketing Budget",date:'2025-01-09',tag:"Economic Development",photo:'/assets/uvo/full/263.jpg',ar:1},
 {id:'264',title:"Police Chase Detours Through Carwash",date:'2025-01-13',tag:"City News",photo:'/assets/uvo/full/264.jpg',ar:1},

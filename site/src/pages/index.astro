@@ -2,18 +2,21 @@
 import Base from '../layouts/Base.astro';
 import { Headline, Kicker } from '../ds';
 import { Photo } from '../components/Photo';
-import { StoryText, FeatureCard, MaybeLink } from '../components/StoryBlocks';
+import { StoryText, FeatureCard, MaybeLink, NewsCard } from '../components/StoryBlocks';
 import { Carousel } from '../components/islands/Carousel';
 import { BlotterPanel, ForumPanel } from '../components/islands/Panels';
 import { OldLinkRedirect } from '../components/islands/OldLinkRedirect';
 import {
   ARCHIVE, TAG_SLUGS, LEAD_STORY, RECENT_STORIES, RECYCLED, MOST_READ, TOPIC_COLUMNS,
-  IN_DEPTH, CITY_LONGFORM, CITY_BRIEFS, IN_FOCUS, IG_TILES,
+  IN_DEPTH, CITY_LONGFORM, CITY_BRIEFS, IN_FOCUS,
 } from '../data';
 import { url } from '../lib/urls';
 import { loadShop } from '../data/shop';
 import { INSTAGRAM_URL } from '../lib/links';
 import { OPINION_PIECES } from '../data/opinion';
+
+/** Instagram call-to-action under the store (labels are placeholders; reword freely). */
+const IG_CALLOUT = { label: 'Follow on Instagram', button: 'Follow' };
 import { YIR } from '../data/yearInReview';
 
 const { featured, live: shopLive } = await loadShop();
@@ -47,7 +50,16 @@ const oldTagLinks = Object.fromEntries([['All', '/archive/'], ...[...TAG_SLUGS].
       </div>
     </a>
 
-    <div>
+    <div class="topside">
+      <a class="plainlink panel panel--recycled" href={url.story(RECYCLED)}>
+        <div class="panel__head">
+          <span class="panel__label"><span class="recycled__icon" aria-hidden="true">♻</span> Recycled Content</span>
+        </div>
+        <div class="panel__body">
+          <div class="recycled__tag">{RECYCLED.tag}</div>
+          <div class="recycled__title">{RECYCLED.title}</div>
+        </div>
+      </a>
       <div>
         <div class="modhead">
           <Kicker color="secondary">Support UV Observer</Kicker>
@@ -65,26 +77,22 @@ const oldTagLinks = Object.fromEntries([['All', '/archive/'], ...[...TAG_SLUGS].
           ))}
         </div>
       </div>
-      <a class="plainlink panel panel--recycled" href={url.story(RECYCLED)}>
-        <div class="panel__head">
-          <span class="panel__label"><span class="recycled__icon" aria-hidden="true">♻</span> Recycled Content</span>
-        </div>
-        <div class="panel__body">
-          <div class="recycled__tag">{RECYCLED.tag}</div>
-          <div class="recycled__title">{RECYCLED.title}</div>
-        </div>
+      <a class="plainlink igcall" href={INSTAGRAM_URL} target="_blank" rel="noopener">
+        <span class="igcall__label">{IG_CALLOUT.label}</span>
+        <span class="igcall__handle">@uvobserver</span>
+        <span class="igcall__btn">{IG_CALLOUT.button} →</span>
       </a>
     </div>
 
     <div class="fullrow divider"><div></div></div>
 
-    <div class="recent">
-      {RECENT_STORIES.map(s => (
-        <a class="plainlink recent__item" href={url.story(s)}>
-          <Photo src={s.photo} width="220px" ar={s.ar} />
-          <StoryText story={s} level="lg" />
-        </a>
-      ))}
+    <div class="maincol">
+      <Carousel client:visible title="Recent News" step={560}>
+        {RECENT_STORIES.map(s => <NewsCard story={s} href={url.story(s)} />)}
+      </Carousel>
+      <Carousel client:visible title="In-Depth">
+        {IN_DEPTH.map(d => <FeatureCard item={d} />)}
+      </Carousel>
     </div>
 
     <div class="sidecol">
@@ -97,23 +105,10 @@ const oldTagLinks = Object.fromEntries([['All', '/archive/'], ...[...TAG_SLUGS].
           </a>
         ))}
       </div>
-      <div style="margin-top:32px;">
-        <Kicker>Follow @uvobserver</Kicker>
-        <div class="igGrid">
-          {IG_TILES.map(s => (
-            <a href={INSTAGRAM_URL} target="_blank" rel="noopener" aria-label={`${s.title} — on Instagram`} style={`background-image:url("${s.photo}")`}></a>
-          ))}
-        </div>
+      <div class="sidestack" style="margin-top:28px;">
+        <BlotterPanel client:visible />
+        <ForumPanel client:visible />
       </div>
-    </div>
-
-    <Carousel client:visible title="In-Depth">
-      {IN_DEPTH.map(d => <FeatureCard item={d} />)}
-    </Carousel>
-
-    <div class="sidestack">
-      <BlotterPanel client:visible />
-      <ForumPanel client:visible />
     </div>
 
     <section class="infocus" aria-label={`In Focus: ${IN_FOCUS.topic}`}>

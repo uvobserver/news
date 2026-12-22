@@ -49,6 +49,8 @@ const boxesByTown = Object.entries(
       </div>
     </section>
 
+    <section class="inprint__sightings" aria-labelledby="sightings-heading">
+    <h2 id="sightings-heading" class="inprint__label">Past Upper Valley Observer Sightings</h2>
     <div class="boxphotos">
       {BOX_PHOTOS.map(p => (
         <figure class="boxphoto">
@@ -57,17 +59,18 @@ const boxesByTown = Object.entries(
         </figure>
       ))}
     </div>
+    </section>
 
     <section class="inprint__editions" aria-labelledby="editions-heading">
       <h2 id="editions-heading" class="inprint__label">Past Print Editions</h2>
       <div class="editions">
         {PRINT_EDITIONS.map(e => (
           <div class="edition">
-            {e.pdf
-              ? <a class="plainlink edition__coverlink" href={e.pdf} target="_blank" rel="noopener" aria-label={`Read the ${formatDate(e.date)} edition (PDF)`}><Photo className="edition__cover" src={e.cover} /></a>
-              : <Photo className="edition__cover" src={e.cover} />}
+            {e.read || e.pdf
+              ? <a class="plainlink edition__coverlink" href={e.read ?? e.pdf} target={e.read ? undefined : '_blank'} rel="noopener" aria-label={`Read the ${e.dateLabel ?? formatDate(e.date)} edition`}><Photo className="edition__cover" src={e.cover} ar={e.ar} /></a>
+              : <Photo className="edition__cover" src={e.cover} ar={e.ar} />}
             <div class="edition__title">{e.title}</div>
-            <div class="edition__meta">{formatDate(e.date)}{e.pages ? ` · ${e.pages} pages` : ''}</div>
+            <div class="edition__meta">{e.dateLabel ?? formatDate(e.date)}{e.pages ? ` · ${e.pages} pages` : ''}</div>
             {e.pdf
               ? <a class="ds-subscribe ds-subscribe--secondary edition__btn" href={e.pdf} target="_blank" rel="noopener">Read the PDF</a>
               : <span class="edition__tk">PDF: TK</span>}
