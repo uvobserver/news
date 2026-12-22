@@ -60,11 +60,13 @@ button { font: inherit; color: inherit; }
 }
 
 /* ---------- Masthead + nav ---------- */
-.mastrow { position: relative; }
-.mastrow__issue { position: absolute; left: 0; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column;
+.mastrow { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 16px; }
+.mastrow__issue, .mastrow__ig { justify-self: start; display: flex; flex-direction: column;
   font-family: var(--font-masthead); font-weight: 900; text-transform: uppercase; font-size: 20px; line-height: 1;
   letter-spacing: 0.01em; color: var(--brand-secondary); text-decoration: none; font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
 .mastrow__issue:hover { color: var(--brand-primary); }
+.mastrow__ig { justify-self: end; text-align: right; color: var(--brand-primary); }
+.mastrow__ig:hover { color: var(--brand-secondary); }
 .masthead { display: flex; justify-content: center; padding: 8px 0; }
 .masthead img { max-width: 480px; width: 100%; height: auto; display: block; }
 
@@ -120,7 +122,7 @@ button { font: inherit; color: inherit; }
 .fullrow { grid-column: 1 / -1; }
 
 .lead { display: flex; gap: 24px; align-items: flex-start; }
-.lead__photo { width: 46%; }
+.lead__photo { width: 42%; }
 .lead__body { flex: 1; min-width: 0; }
 .storytext { display: flex; flex-direction: column; gap: 8px; padding-bottom: 20px; }
 
@@ -217,7 +219,8 @@ a.infocus__card:hover .infocus__date { text-decoration: underline; }
 .infocus__itemTitle { font-family: var(--font-display); font-weight: 800; font-size: 13px; line-height: 1.25; }
 
 /* Opinion */
-.opinion { align-self: start; padding: 14px 0 24px; display: flex; flex-direction: column; gap: 14px; }
+.opinion { padding: 20px 0 24px; display: flex; flex-direction: column; gap: 14px; }
+.opinion__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; align-items: start; }
 .opinion__item { display: flex; flex-direction: column; gap: 6px; padding-top: 12px; }
 .opinion__kicker { font-family: var(--font-display); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: var(--tracking-kicker); color: var(--brand-primary); }
 .opinion__byline { font-family: var(--font-body); font-size: 12px; font-style: italic; color: var(--text-muted); }
@@ -401,12 +404,16 @@ a.infocus__card:hover .infocus__date { text-decoration: underline; }
 
 /* ---------- Narrow screens (the prototype is desktop-only; these keep it usable) ---------- */
 @media (max-width: 860px) {
-  .mastrow__issue { position: static; transform: none; flex-direction: row; gap: 0.3em; justify-content: center; font-size: 14px; padding-top: 8px; }
+  .mastrow { grid-template-columns: 1fr 1fr; grid-template-areas: "issue ig" "logo logo"; padding-top: 8px; }
+  .mastrow__issue, .mastrow__ig { flex-direction: row; gap: 0.3em; font-size: 14px; }
+  .mastrow__issue { grid-area: issue; }
+  .mastrow__ig { grid-area: ig; }
+  .mastrow .masthead { grid-area: logo; }
   .nav { grid-template-columns: 1fr; justify-items: center; padding: 6px 0; }
   .nav__chips, .nav__social, .nav__right, .nav__signup { justify-self: center; flex-wrap: wrap; justify-content: center; }
   .home, .storygrid, .archive__grid, .infocus__grid, .infocus__row { grid-template-columns: minmax(0, 1fr); }
   .infocus__related { border-left: none; padding-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.35); padding-top: 16px; margin-top: 20px; }
-  .topics, .shop__grid, .inprint__boxes, .inprint__host, .pdp { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .opinion__row, .topics, .shop__grid, .inprint__boxes, .inprint__host, .pdp { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .hostform { height: 1000px; }
   .boxmap { height: 340px; }
   .boxphotos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -444,6 +451,7 @@ a.infocus__card:hover .infocus__date { text-decoration: underline; }
 .maincol { min-width: 0; padding-top: 14px; }
 .card--news { flex: 0 0 230px; gap: 8px; }
 .card--news:hover h3, .card--news:hover h2, .card--news:hover .ds-headline { text-decoration: underline; }
+.sidestack .igcall { margin-top: 0; }
 .igcall { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; column-gap: 12px; align-items: center;
   background: var(--brand-primary); color: #fff; padding: 12px 14px; border-radius: 2px; }
 .igcall:hover { background: var(--brand-primary-hover); }
@@ -451,3 +459,8 @@ a.infocus__card:hover .infocus__date { text-decoration: underline; }
 .igcall__handle { grid-column: 1; font-family: var(--font-masthead); font-weight: 900; font-size: 26px; line-height: 1.05; text-transform: uppercase; letter-spacing: 0.01em; }
 .igcall__btn { grid-column: 2; grid-row: 1 / span 2; font-family: var(--font-display); font-size: 12px; font-weight: 800; text-transform: uppercase;
   letter-spacing: 0.03em; background: #fff; color: var(--brand-primary); padding: 9px 12px; border-radius: 2px; white-space: nowrap; }
+
+/* Headlines: balance line lengths so a word isn't stranded on its own line. */
+h1, h2, h3, .recycled__title, .productTitle { text-wrap: balance; }
+/* The lead headline steps down in size for long headlines (see index.astro). */
+.lead .lead__body h1 { font-size: var(--lead-size, var(--text-headline-xl)) !important; }

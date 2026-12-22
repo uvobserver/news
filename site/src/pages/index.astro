@@ -15,7 +15,11 @@ import { loadShop } from '../data/shop';
 import { INSTAGRAM_URL } from '../lib/links';
 import { OPINION_PIECES } from '../data/opinion';
 
-/** Instagram call-to-action under the store (labels are placeholders; reword freely). */
+/** Instagram call-to-action under the Police Blotter (labels are placeholders; reword freely). */
+/** Lead headline size steps down for long headlines so they set in fewer, fuller lines. */
+const leadLen = LEAD_STORY.title.length;
+const leadSize = leadLen > 70 ? 'clamp(24px, 2.6vw, 30px)' : leadLen > 45 ? 'clamp(26px, 3vw, 34px)' : 'var(--text-headline-xl)';
+
 const IG_CALLOUT = { label: 'Follow on Instagram', button: 'Follow' };
 import { YIR } from '../data/yearInReview';
 
@@ -43,7 +47,7 @@ const oldTagLinks = Object.fromEntries([['All', '/archive/'], ...[...TAG_SLUGS].
   <OldLinkRedirect client:load stories={oldStoryLinks} tags={oldTagLinks} />
   <div class="home">
     {/* Above the fold: lead story | Recycled Content + Support */}
-    <a class="plainlink lead" href={url.story(LEAD_STORY)}>
+    <a class="plainlink lead" href={url.story(LEAD_STORY)} style={`--lead-size:${leadSize}`}>
       <Photo className="lead__photo" src={LEAD_STORY.photo} ar={LEAD_STORY.ar} />
       <div class="lead__body">
         <StoryText story={LEAD_STORY} level="xl" />
@@ -77,11 +81,6 @@ const oldTagLinks = Object.fromEntries([['All', '/archive/'], ...[...TAG_SLUGS].
           ))}
         </div>
       </div>
-      <a class="plainlink igcall" href={INSTAGRAM_URL} target="_blank" rel="noopener">
-        <span class="igcall__label">{IG_CALLOUT.label}</span>
-        <span class="igcall__handle">@uvobserver</span>
-        <span class="igcall__btn">{IG_CALLOUT.button} →</span>
-      </a>
     </div>
 
     <div class="fullrow divider"><div></div></div>
@@ -90,7 +89,7 @@ const oldTagLinks = Object.fromEntries([['All', '/archive/'], ...[...TAG_SLUGS].
       <Carousel client:visible title="Recent News" step={560}>
         {RECENT_STORIES.map(s => <NewsCard story={s} href={url.story(s)} />)}
       </Carousel>
-      <Carousel client:visible title="In-Depth">
+      <Carousel client:visible title="In-Depth: Read More">
         {IN_DEPTH.map(d => <FeatureCard item={d} />)}
       </Carousel>
     </div>
@@ -107,7 +106,11 @@ const oldTagLinks = Object.fromEntries([['All', '/archive/'], ...[...TAG_SLUGS].
       </div>
       <div class="sidestack" style="margin-top:28px;">
         <BlotterPanel client:visible />
-        <ForumPanel client:visible />
+        <a class="plainlink igcall" href={INSTAGRAM_URL} target="_blank" rel="noopener">
+          <span class="igcall__label">{IG_CALLOUT.label}</span>
+          <span class="igcall__handle">@uvobserver</span>
+          <span class="igcall__btn">{IG_CALLOUT.button} →</span>
+        </a>
       </div>
     </div>
 
@@ -129,27 +132,32 @@ const oldTagLinks = Object.fromEntries([['All', '/archive/'], ...[...TAG_SLUGS].
       </div>
     </section>
 
-    <Carousel client:visible title="City News">
-      {CITY_LONGFORM.map(d => <FeatureCard item={d} />)}
-      {CITY_BRIEFS.map(b => (
-        <MaybeLink className="brief" link={b.link}>
-          <div class="brief__label">News In Brief</div>
-          <Headline level="sm">{b.title}</Headline>
-        </MaybeLink>
-      ))}
-    </Carousel>
+    <div class="fullrow">
+      <Carousel client:visible title="City News">
+        {CITY_LONGFORM.map(d => <FeatureCard item={d} />)}
+        {CITY_BRIEFS.map(b => (
+          <MaybeLink className="brief" link={b.link}>
+            <div class="brief__label">News In Brief</div>
+            <Headline level="sm">{b.title}</Headline>
+          </MaybeLink>
+        ))}
+      </Carousel>
+    </div>
 
-    <section class="opinion" aria-label="Opinion">
+    <section class="opinion fullrow" aria-label="Opinion">
       <Kicker>Opinion</Kicker>
-      {OPINION_PIECES.map(o => (
-        <a class="plainlink opinion__item" href={url.opinion(o.slug)}>
-          <div class="opinion__kicker">{o.kicker}</div>
-          <Headline level="sm">{o.title}</Headline>
-          <div class="opinion__byline">{o.byline}</div>
-          <div class="opinion__dek">{o.dek}</div>
-          <span class="opinion__more">Read the column →</span>
-        </a>
-      ))}
+      <div class="opinion__row">
+        {OPINION_PIECES.map(o => (
+          <a class="plainlink opinion__item" href={url.opinion(o.slug)}>
+            <div class="opinion__kicker">{o.kicker}</div>
+            <Headline level="sm">{o.title}</Headline>
+            <div class="opinion__byline">{o.byline}</div>
+            <div class="opinion__dek">{o.dek}</div>
+            <span class="opinion__more">Read the column →</span>
+          </a>
+        ))}
+        <ForumPanel client:visible />
+      </div>
     </section>
 
     <div class="topics">
