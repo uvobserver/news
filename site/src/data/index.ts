@@ -1,3 +1,4 @@
+import { YIR } from './yearInReview';
 // Derived collections for each page, mirroring the prototype's selection rules
 // so no headline appears twice on the homepage.
 import { ARCHIVE_RAW, IN_DEPTH, CITY_LONGFORM, CITY_BRIEFS, IN_FOCUS as IN_FOCUS_RAW } from './content';
@@ -55,7 +56,8 @@ export const TAG_SLUGS = new Map(ARCHIVE_TAGS.filter(t => t !== 'All').map(t => 
 /** Lead story plus the Recent News strip (the next 10 newest). */
 const HOME_STORIES = ARCHIVE.slice(0, 11);
 export const LEAD_STORY = HOME_STORIES[0];
-export const RECENT_STORIES = HOME_STORIES.slice(1);
+/** With the Year in Review teaser in the lead, the newest story leads Recent News instead. */
+export const RECENT_STORIES = YIR.leadTeaser ? HOME_STORIES.slice(0, 10) : HOME_STORIES.slice(1);
 
 const SEASON_KEYWORDS: Record<number, string[]> = {
   1: ['snow', 'ice', 'winter', 'new year', 'resolution', 'plow', 'january', 'cold'],

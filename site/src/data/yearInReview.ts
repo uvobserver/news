@@ -20,6 +20,19 @@ export const YIR = {
    */
   landing: true,
   storageKey: 'uvo-landing-2026-yir',
+  /**
+   * Homepage lead: a teaser for the issue in place of the newest story (which moves into Recent News).
+   * Set `leadTeaser` to false to put the newest story back in the lead.
+   */
+  leadTeaser: true,
+  teaser: {
+    image: '/year-in-review/page-1-1200.jpg',
+    ar: 2275 / 2350,
+    kicker: 'In Print',
+    /** As printed in the front page strip. */
+    date: 'December 2026',
+    cta: 'Read the full issue',
+  },
   /** Link beside the masthead on every page, one entry per line (as on the printed front page). */
   navLabel: ['2026 Year', 'In Review'],
   /** Button and link labels on the landing page (placeholders; reword freely). */

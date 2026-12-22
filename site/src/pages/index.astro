@@ -49,12 +49,24 @@ const oldTagLinks = Object.fromEntries([['All', '/archive/'], ...[...TAG_SLUGS].
   <OldLinkRedirect client:load stories={oldStoryLinks} tags={oldTagLinks} />
   <div class="home">
     {/* Above the fold: lead story | Recycled Content + Support */}
-    <a class="plainlink lead" href={url.story(LEAD_STORY)} style={`--lead-size:${leadSize}`}>
-      <Photo className="lead__photo" src={LEAD_STORY.photo} ar={LEAD_STORY.ar} />
-      <div class="lead__body">
-        <StoryText story={LEAD_STORY} level="xl" />
-      </div>
-    </a>
+    {YIR.leadTeaser ? (
+      <a class="plainlink lead lead--issue" href={YIR.path}>
+        <Photo className="lead__photo" src={YIR.teaser.image} ar={YIR.teaser.ar} />
+        <div class="lead__body">
+          <Kicker>{YIR.teaser.kicker}</Kicker>
+          <Headline level="xl">{YIR.title}</Headline>
+          <div class="lead__date">{YIR.teaser.date}</div>
+          <span class="lead__cta">{YIR.teaser.cta} →</span>
+        </div>
+      </a>
+    ) : (
+      <a class="plainlink lead" href={url.story(LEAD_STORY)} style={`--lead-size:${leadSize}`}>
+        <Photo className="lead__photo" src={LEAD_STORY.photo} ar={LEAD_STORY.ar} />
+        <div class="lead__body">
+          <StoryText story={LEAD_STORY} level="xl" />
+        </div>
+      </a>
+    )}
 
     <div class="topside">
       <a class="plainlink panel panel--recycled" href={url.story(RECYCLED)}>
