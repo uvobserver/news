@@ -272,10 +272,6 @@ export const CITY_BRIEFS: Brief[] = [
 
 export const IN_FOCUS = {
   topic: "The West Leb Bridge By The Old Sex Shop",
-  headline: "New $21.1-Million West Leb Bridge By The Old Sex Shop Allows For Double-Decker Passenger Rail Service To Local Concrete Facility",
-  dek: "Placeholder story. Officials say the second deck will carry passengers to the concrete plant at speeds approaching those of the sidewalk beside it.",
-  date: "Placeholder",
-  photo: '/assets/infocus-lead.webp',
   related: [
     {title:'West Leb Bridge By Sex Shop Closed Due To Safety Concerns With Only 25 Years Advance Notice',date:'March 5, 2025',photo:'/assets/uvo/crop/274.jpg',ar:1},
     {title:'West Leb Bridge By Sex Shop Reopens After Being Repaired Enough To Demolish Next Year',date:'April 9, 2025',photo:'/assets/uvo/crop/288.jpg',ar:1},

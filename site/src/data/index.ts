@@ -9,11 +9,8 @@ const ALL_RAW: RawStory[] = [...ARCHIVE_RAW, ...POSTS];
 
 export { IN_DEPTH, CITY_LONGFORM, CITY_BRIEFS, BLOTTER, FORUM, OPINION } from './content';
 
-/**
- * In Focus: the new West Leb bridge by the old sex shop. The prototype's summary line and date were
- * placeholders written by the design tool, so they're left out until there's real copy.
- */
-export const IN_FOCUS = { ...IN_FOCUS_RAW, dek: '', date: '' };
+/** In Focus: a topic band on the homepage showing the published stories on that topic. */
+export const IN_FOCUS = IN_FOCUS_RAW;
 
 export function formatDate(iso: string): string {
   return new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });

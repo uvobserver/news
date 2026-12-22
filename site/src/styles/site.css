@@ -205,6 +205,10 @@ button { font: inherit; color: inherit; }
 .infocus__list { display: flex; flex-direction: column; gap: 12px; }
 .infocus__item { display: flex; gap: 12px; align-items: flex-start; color: #fff; }
 a.infocus__item:hover .infocus__itemTitle { text-decoration: underline; }
+.infocus__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.infocus__card { display: flex; flex-direction: column; gap: 8px; color: #fff; min-width: 0; }
+a.infocus__card:hover .infocus__date { text-decoration: underline; }
+.infocus__date { font-family: var(--font-body); font-size: 13px; opacity: 0.9; }
 .infocus__itemTitle { font-family: var(--font-display); font-weight: 800; font-size: 13px; line-height: 1.25; }
 
 /* Opinion */
@@ -393,7 +397,7 @@ a.infocus__item:hover .infocus__itemTitle { text-decoration: underline; }
 @media (max-width: 860px) {
   .nav { grid-template-columns: 1fr; justify-items: center; padding: 6px 0; }
   .nav__chips, .nav__social, .nav__right, .nav__signup { justify-self: center; flex-wrap: wrap; justify-content: center; }
-  .home, .storygrid, .archive__grid, .infocus__grid { grid-template-columns: minmax(0, 1fr); }
+  .home, .storygrid, .archive__grid, .infocus__grid, .infocus__row { grid-template-columns: minmax(0, 1fr); }
   .infocus__related { border-left: none; padding-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.35); padding-top: 16px; margin-top: 20px; }
   .topics, .shop__grid, .inprint__boxes, .inprint__host, .pdp { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .hostform { height: 1000px; }

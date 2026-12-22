@@ -119,31 +119,17 @@ const oldTagLinks = Object.fromEntries([['All', '/archive/'], ...[...TAG_SLUGS].
     <section class="infocus" aria-label={`In Focus: ${IN_FOCUS.topic}`}>
       <div class="shell">
         <div class="infocus__label">In Focus: {IN_FOCUS.topic}</div>
-        <div class="infocus__grid">
-          <div class="infocus__lead">
-            <Photo className="infocus__photo" src={IN_FOCUS.photo} />
-            <div class="infocus__text">
-              <h2 class="infocus__headline">{IN_FOCUS.headline}</h2>
-              {IN_FOCUS.dek && <div class="infocus__dek">{IN_FOCUS.dek}</div>}
-            </div>
-          </div>
-          <div class="infocus__related">
-            <div class="infocus__relatedLabel">Related Coverage</div>
-            <div class="infocus__list">
-              {IN_FOCUS.related.map(r => {
-                const story = storyByTitle(r.title);
-                const Tag = story ? 'a' : 'div';
-                return (
-                  <Tag class="plainlink infocus__item" href={story ? url.story(story) : undefined}>
-                    <Photo src={r.photo} width="96px" ar={r.ar} />
-                    <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;">
-                      <div class="infocus__itemTitle">{r.title}</div>
-                    </div>
-                  </Tag>
-                );
-              })}
-            </div>
-          </div>
+        <div class="infocus__row">
+          {IN_FOCUS.related.map(r => {
+            const story = storyByTitle(r.title);
+            const Tag = story ? 'a' : 'div';
+            return (
+              <Tag class="plainlink infocus__card" href={story ? url.story(story) : undefined} aria-label={r.title}>
+                <Photo src={r.photo} ar={r.ar} />
+                <div class="infocus__date">{r.date}</div>
+              </Tag>
+            );
+          })}
         </div>
       </div>
     </section>
