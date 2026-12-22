@@ -10,6 +10,8 @@ export type RawStory = {
   dek?: string;
   /** Canva design id, for posts added from the "UVO Website" Canva folder (never on Squarespace). */
   canva?: string;
+  /** Instagram media id, for posts added from Instagram (never on Squarespace). */
+  instagram?: string;
 };
 
 export type KickerColor = 'primary' | 'secondary';
