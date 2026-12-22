@@ -136,13 +136,13 @@ button { font: inherit; color: inherit; }
 .productTitle { font-family: var(--font-display); font-weight: 800; font-size: 13px; line-height: 1.25; color: var(--text-headline); }
 .productPrice { font-family: var(--font-display); font-size: 12px; color: var(--text-muted); }
 
-.divider { padding-top: 28px; }
+.divider { padding-top: 20px; }
 
 .recent { display: flex; flex-direction: column; padding-top: 28px; }
 .recent__item { display: flex; gap: 16px; padding: 4px 0; }
 .recent__item > .storytext { flex: 1; min-width: 0; }
 
-.sidecol { padding-top: 28px; }
+.sidecol { padding-top: 16px; }
 .thumbList { display: flex; flex-direction: column; padding-top: 12px; }
 .thumbRow { display: flex; gap: 12px; padding: 10px 0; align-items: flex-start; }
 .thumbRow__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
@@ -459,7 +459,7 @@ a.infocus__card:hover .infocus__date { text-decoration: underline; }
 
 /* ---------- Homepage: right column above the fold, Recent News strip, Instagram call-out ---------- */
 .topside { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
-.maincol { min-width: 0; padding-top: 14px; }
+.maincol { min-width: 0; padding-top: 2px; }
 .card--news { flex: 0 0 230px; gap: 8px; }
 .card--news:hover h3, .card--news:hover h2, .card--news:hover .ds-headline { text-decoration: underline; }
 .sidestack .igcall { margin-top: 0; }
@@ -475,3 +475,14 @@ a.infocus__card:hover .infocus__date { text-decoration: underline; }
 h1, h2, h3, .recycled__title, .productTitle { text-wrap: balance; }
 /* The lead headline steps down in size for long headlines (see index.astro). */
 .lead .lead__body h1 { font-size: var(--lead-size, var(--text-headline-xl)) !important; }
+
+/* Compact shop box under Recycled Content (one featured product). */
+.panel--shop { --panel-accent: var(--brand-secondary); --panel-bg: #E4EBF4; }
+.panel__more { font-family: var(--font-display); font-size: 11px; font-weight: 800; color: var(--brand-secondary); text-decoration: none; white-space: nowrap; }
+.panel__more:hover { text-decoration: underline; }
+.productRow--compact .productRow__photo { width: 64px; flex: none; }
+.productRow--compact { align-items: center; gap: 12px; }
+/* Blue print call-out, same shape as the Instagram box. */
+.igcall--print { background: var(--brand-secondary); }
+.igcall--print:hover { background: var(--brand-secondary-hover); }
+.igcall--print .igcall__btn { color: var(--brand-secondary); }

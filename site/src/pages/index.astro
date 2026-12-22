@@ -21,6 +21,8 @@ const leadLen = LEAD_STORY.title.length;
 const leadSize = leadLen > 70 ? 'clamp(24px, 2.6vw, 30px)' : leadLen > 45 ? 'clamp(26px, 3vw, 34px)' : 'var(--text-headline-xl)';
 
 const IG_CALLOUT = { label: 'Follow on Instagram', button: 'Follow' };
+/** Print call-to-action under the Instagram box. */
+const PRINT_CALLOUT = { label: 'Get the Observer', title: 'In Print', button: 'Buy Online' };
 import { YIR } from '../data/yearInReview';
 
 const { featured, live: shopLive } = await loadShop();
@@ -64,23 +66,21 @@ const oldTagLinks = Object.fromEntries([['All', '/archive/'], ...[...TAG_SLUGS].
           <div class="recycled__title">{RECYCLED.title}</div>
         </div>
       </a>
-      <div>
-        <div class="modhead">
-          <Kicker color="secondary">Support UV Observer</Kicker>
-          <a class="moreLink" href={url.shop}>Visit Shop →</a>
+      {featured[0] && (
+        <div class="panel panel--shop">
+          <div class="panel__head">
+            <span class="panel__label">Support UV Observer</span>
+            <a class="panel__more" href={url.shop}>Visit Shop →</a>
+          </div>
+          <a class="plainlink productRow productRow--compact" href={shopLive ? url.product(featured[0].handle) : `${url.shop}#${featured[0].handle}`}>
+            <Photo className="productRow__photo" src={featured[0].photo} />
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;">
+              <div class="productTitle">{featured[0].title}</div>
+              <div class="productPrice">{featured[0].price}</div>
+            </div>
+          </a>
         </div>
-        <div style="margin-top:12px;display:flex;flex-direction:column;gap:14px;">
-          {featured.map(p => (
-            <a class="plainlink productRow" href={shopLive ? url.product(p.handle) : `${url.shop}#${p.handle}`}>
-              <Photo className="productRow__photo" src={p.photo} />
-              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;">
-                <div class="productTitle">{p.title}</div>
-                <div class="productPrice">{p.price}</div>
-              </div>
-            </a>
-          ))}
-        </div>
-      </div>
+      )}
     </div>
 
     <div class="fullrow divider"><div></div></div>
@@ -110,6 +110,11 @@ const oldTagLinks = Object.fromEntries([['All', '/archive/'], ...[...TAG_SLUGS].
           <span class="igcall__label">{IG_CALLOUT.label}</span>
           <span class="igcall__handle">@uvobserver</span>
           <span class="igcall__btn">{IG_CALLOUT.button} →</span>
+        </a>
+        <a class="plainlink igcall igcall--print" href={url.shop}>
+          <span class="igcall__label">{PRINT_CALLOUT.label}</span>
+          <span class="igcall__handle">{PRINT_CALLOUT.title}</span>
+          <span class="igcall__btn">{PRINT_CALLOUT.button} →</span>
         </a>
       </div>
     </div>
