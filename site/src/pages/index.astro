@@ -145,18 +145,20 @@ const oldTagLinks = Object.fromEntries([['All', '/archive/'], ...[...TAG_SLUGS].
     </div>
 
     <section class="opinion fullrow" aria-label="Opinion">
-      <Kicker>Opinion</Kicker>
-      <div class="opinion__row">
-        {OPINION_PIECES.map(o => (
-          <a class="plainlink opinion__item" href={url.opinion(o.slug)}>
-            <div class="opinion__kicker">{o.kicker}</div>
-            <Headline level="sm">{o.title}</Headline>
-            <div class="opinion__byline">{o.byline}</div>
-            <div class="opinion__dek">{o.dek}</div>
-            <span class="opinion__more">Read the column →</span>
-          </a>
-        ))}
-        <ForumPanel client:visible />
+      <div class="shell">
+          <Kicker>Opinion</Kicker>
+          <div class="opinion__row">
+            {OPINION_PIECES.map(o => (
+              <a class="plainlink opinion__item" href={url.opinion(o.slug)}>
+                <div class="opinion__kicker">{o.kicker}</div>
+                <Headline level="sm">{o.title}</Headline>
+                <div class="opinion__byline">{o.byline}</div>
+                <div class="opinion__dek">{o.dek}</div>
+                <span class="opinion__more">Read the column →</span>
+              </a>
+            ))}
+            <ForumPanel client:visible />
+          </div>
       </div>
     </section>
 
