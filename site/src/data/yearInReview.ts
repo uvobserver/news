@@ -7,7 +7,7 @@ export const YIR = {
   title: '2026 Year in Review',
   issueDate: 'Winter 2026–27',
   pdf: '/year-in-review/uv-observer-2026-year-in-review.pdf',
-  ogImage: '/year-in-review/og.jpg',
+  ogImage: '/assets/share-2026-year-in-review.jpg',
   pages: [
     { label: 'Front page', src: '/year-in-review/page-1' },
     { label: 'Page 2', src: '/year-in-review/page-2' },

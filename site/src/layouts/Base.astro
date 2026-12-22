@@ -19,7 +19,7 @@ interface Props {
 
 const SITE_NAME = 'The UV Observer';
 const TAGLINE = 'Unreal Coverage of the Upper Valley. Published Occasionally.';
-const { title, description = TAGLINE, image = '/assets/logo-with-subhead.png', section, activeTag, ogType = 'website' } = Astro.props;
+const { title, description = TAGLINE, image = '/assets/share-2026-year-in-review.jpg', section, activeTag, ogType = 'website' } = Astro.props;
 const fullTitle = title ? `${title} — ${SITE_NAME}` : SITE_NAME;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
