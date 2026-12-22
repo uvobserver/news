@@ -7,6 +7,8 @@ export const YIR = {
   title: '2026 Year in Review',
   issueDate: 'Winter 2026–27',
   pdf: '/year-in-review/uv-observer-2026-year-in-review.pdf',
+  /** The print edition in the shop (Shopify handle uv-observer-print-edition-december-2026). */
+  product: '/shop/uv-observer-print-edition-december-2026/',
   ogImage: '/assets/share-2026-year-in-review.jpg',
   pages: [
     { label: 'Front page', src: '/year-in-review/page-1' },
@@ -39,6 +41,7 @@ export const YIR = {
   labels: {
     enter: 'Continue to uvobserver.com',
     pdf: 'Download the PDF',
+    buy: 'Buy the print edition',
     zoom: 'Open full size',
   },
 } as const;

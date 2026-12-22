@@ -71,6 +71,7 @@ const boxesByTown = Object.entries(
               : <Photo className="edition__cover" src={e.cover} ar={e.ar} />}
             <div class="edition__title">{e.title}</div>
             <div class="edition__meta">{e.dateLabel ?? formatDate(e.date)}{e.pages ? ` · ${e.pages} pages` : ''}</div>
+            {e.buy && <a class="ds-subscribe ds-subscribe--primary edition__btn" href={e.buy}>Buy a copy</a>}
             {e.pdf
               ? <a class="ds-subscribe ds-subscribe--secondary edition__btn" href={e.pdf} target="_blank" rel="noopener">Read the PDF</a>
               : <span class="edition__tk">PDF: TK</span>}

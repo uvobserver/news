@@ -44,12 +44,14 @@ export type PrintEdition = {
   ar?: number;
   /** A page on this site for reading the issue; the cover links there instead of the PDF. */
   read?: string;
+  /** The edition's product page in the shop. */
+  buy?: string;
 };
 
 export const PRINT_EDITIONS: PrintEdition[] = [
   {
     title: 'UV Observer 2026 Year in Review', date: '2026-12-17', dateLabel: 'Winter 2026–27', pages: 4, ar: 2275 / 2350,
-    pdf: '/year-in-review/uv-observer-2026-year-in-review.pdf', cover: '/assets/print/cover-2026-year-in-review.jpg', read: '/year-in-review/',
+    pdf: '/year-in-review/uv-observer-2026-year-in-review.pdf', cover: '/assets/print/cover-2026-year-in-review.jpg', read: '/year-in-review/', buy: '/shop/uv-observer-print-edition-december-2026/',
   },
   { title: 'UV Observer Print Edition', date: '2025-04-01', pages: 4, pdf: '/print/uv-observer-2025-04-01.pdf', cover: '/assets/print/cover-2025-04-01.jpg' },
   { title: 'UV Observer Print Edition', date: '2023-04-01', pages: 4, pdf: '/print/uv-observer-2023-04-01.pdf', cover: '/assets/print/cover-2023-04-01.jpg' },
