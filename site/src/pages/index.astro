@@ -14,6 +14,7 @@ import { url } from '../lib/urls';
 import { loadShop } from '../data/shop';
 import { INSTAGRAM_URL } from '../lib/links';
 import { OPINION_PIECES } from '../data/opinion';
+import { YIR } from '../data/yearInReview';
 
 const { featured, live: shopLive } = await loadShop();
 // Match In Focus related items to their story pages (titles differ only in quote marks).
@@ -23,6 +24,19 @@ const oldStoryLinks = Object.fromEntries(ARCHIVE.map(s => [s.id, url.story(s)]))
 const oldTagLinks = Object.fromEntries([['All', '/archive/'], ...[...TAG_SLUGS].map(([t, slug]) => [t, `/archive/${slug}/`])]);
 ---
 <Base section="home">
+  {YIR.landing && (
+    <script slot="head" is:inline define:vars={{ key: YIR.storageKey, to: YIR.path }}>
+      // First visit to the homepage in this browser: show the current issue first (see src/data/yearInReview.ts).
+      // Skipped for old #/story links, ?home, and crawlers, so search engines still index the homepage.
+      try {
+        var bot = /bot|crawl|spider|slurp|facebookexternalhit|preview/i.test(navigator.userAgent) || navigator.webdriver;
+        if (!bot && !location.hash && location.search.indexOf('home') < 0 && !localStorage.getItem(key)) {
+          localStorage.setItem(key, '1');
+          location.replace(to);
+        }
+      } catch (e) {}
+    </script>
+  )}
   <OldLinkRedirect client:load stories={oldStoryLinks} tags={oldTagLinks} />
   <div class="home">
     {/* Above the fold: lead story | Recycled Content + Support */}
