@@ -16,9 +16,7 @@ export type DistributionBox = {
 /** Red UVO distribution boxes. */
 export const DISTRIBUTION_BOXES: DistributionBox[] = [
   { name: "Dan & Whit's", street: '319 Main Street', town: 'Norwich', state: 'VT', zip: '05055' },
-  { name: "Lucky's Coffee Garage", street: '1 North Park Street', town: 'Lebanon', state: 'NH', zip: '03766' },
-  { name: 'Standard Company Tattoo', street: '59 North Main Street', town: 'White River Junction', state: 'VT', zip: '05001' },
-  { name: '57 Main Street', street: '57 Main Street', town: 'West Lebanon', state: 'NH', zip: '03784' },
+  { name: "Ramunto's Brick and Brew", street: '9 South Street', town: 'Hanover', state: 'NH', zip: '03755' },
 ];
 
 /** Photos of boxes in the wild, shown under the heading "Past Upper Valley Observer Sightings". */
@@ -50,9 +48,8 @@ export type PrintEdition = {
 
 /**
  * Show the "UV Observer Distro Boxes" map and list on the In Print page.
- * Off while the box locations are being decided (Dec 22, 2026); turn back on once DISTRIBUTION_BOXES is updated.
  */
-export const SHOW_DISTRO_BOXES = false;
+export const SHOW_DISTRO_BOXES = true;
 
 export const PRINT_EDITIONS: PrintEdition[] = [
   {
