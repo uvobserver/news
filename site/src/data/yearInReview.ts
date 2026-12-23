@@ -9,6 +9,8 @@ export const YIR = {
   pdf: '/year-in-review/uv-observer-2026-year-in-review.pdf',
   /** The print edition in the shop (Shopify handle uv-observer-print-edition-december-2026). */
   product: '/shop/uv-observer-print-edition-december-2026/',
+  /** Shopify handle of the print issue; shown first in the homepage Support box. */
+  shopHandle: 'uv-observer-print-edition-december-2026',
   ogImage: '/assets/share-2026-year-in-review.jpg',
   pages: [
     { label: 'Front page', src: '/year-in-review/page-1' },

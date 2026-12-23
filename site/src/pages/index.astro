@@ -27,7 +27,10 @@ const PRINT_CALLOUT = { label: 'Get the Observer', title: 'In Print', button: 'B
 const EMAIL_CALLOUT = { label: 'Subscribe via email', title: 'On Substack', button: 'Subscribe' };
 import { YIR } from '../data/yearInReview';
 
-const { featured, live: shopLive } = await loadShop();
+const { featured: shopPicks, products: shopProducts, live: shopLive } = await loadShop();
+// The Year in Review print issue leads the Support box when it's in the shop.
+const yirProduct = shopProducts.find(p => p.handle === YIR.shopHandle);
+const featured = yirProduct ? [yirProduct, ...shopPicks.filter(p => p !== yirProduct)] : shopPicks;
 // Match In Focus related items to their story pages (titles differ only in quote marks).
 const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9]/g, '');
 const storyByTitle = (t: string) => ARCHIVE.find(s => norm(s.title) === norm(t));
