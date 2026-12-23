@@ -499,3 +499,11 @@ h1, h2, h3, .recycled__title, .productTitle { text-wrap: balance; }
   .lead--issue .lead__photo { width: 100%; }
   .lead--issue { margin-bottom: 12px; }
 }
+
+/* Call-out stack under Support UV Observer: Instagram (red), print (blue), email (ink). */
+.callouts { display: flex; flex-direction: column; gap: 10px; }
+.callouts .igcall { padding: 9px 12px; }
+.callouts .igcall__handle { font-size: 22px; }
+.igcall--email { background: var(--ink-900); }
+.igcall--email:hover { background: #000; }
+.igcall--email .igcall__btn { color: var(--ink-900); }

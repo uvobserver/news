@@ -12,10 +12,10 @@ import {
 } from '../data';
 import { url } from '../lib/urls';
 import { loadShop } from '../data/shop';
-import { INSTAGRAM_URL } from '../lib/links';
+import { SUBSTACK_URL, INSTAGRAM_URL } from '../lib/links';
 import { OPINION_PIECES } from '../data/opinion';
 
-/** Instagram call-to-action under the Police Blotter (labels are placeholders; reword freely). */
+/** Instagram call-to-action under Support UV Observer (labels are placeholders; reword freely). */
 /** Lead headline size steps down for long headlines so they set in fewer, fuller lines. */
 const leadLen = LEAD_STORY.title.length;
 const leadSize = leadLen > 70 ? 'clamp(24px, 2.6vw, 30px)' : leadLen > 45 ? 'clamp(26px, 3vw, 34px)' : 'var(--text-headline-xl)';
@@ -23,6 +23,8 @@ const leadSize = leadLen > 70 ? 'clamp(24px, 2.6vw, 30px)' : leadLen > 45 ? 'cla
 const IG_CALLOUT = { label: 'Follow on Instagram', button: 'Follow' };
 /** Print call-to-action under the Instagram box. */
 const PRINT_CALLOUT = { label: 'Get the Observer', title: 'In Print', button: 'Buy Online' };
+/** Email call-to-action (Substack). */
+const EMAIL_CALLOUT = { label: 'Subscribe via email', title: 'On Substack', button: 'Subscribe' };
 import { YIR } from '../data/yearInReview';
 
 const { featured, live: shopLive } = await loadShop();
@@ -69,15 +71,6 @@ const oldTagLinks = Object.fromEntries([['All', '/archive/'], ...[...TAG_SLUGS].
     )}
 
     <div class="topside">
-      <a class="plainlink panel panel--recycled" href={url.story(RECYCLED)}>
-        <div class="panel__head">
-          <span class="panel__label"><span class="recycled__icon" aria-hidden="true">♻</span> Recycled Content</span>
-        </div>
-        <div class="panel__body">
-          <div class="recycled__tag">{RECYCLED.tag}</div>
-          <div class="recycled__title">{RECYCLED.title}</div>
-        </div>
-      </a>
       {featured[0] && (
         <div class="panel panel--shop">
           <div class="panel__head">
@@ -93,6 +86,23 @@ const oldTagLinks = Object.fromEntries([['All', '/archive/'], ...[...TAG_SLUGS].
           </a>
         </div>
       )}
+      <div class="callouts">
+        <a class="plainlink igcall" href={INSTAGRAM_URL} target="_blank" rel="noopener">
+          <span class="igcall__label">{IG_CALLOUT.label}</span>
+          <span class="igcall__handle">@uvobserver</span>
+          <span class="igcall__btn">{IG_CALLOUT.button} →</span>
+        </a>
+        <a class="plainlink igcall igcall--print" href={YIR.product}>
+          <span class="igcall__label">{PRINT_CALLOUT.label}</span>
+          <span class="igcall__handle">{PRINT_CALLOUT.title}</span>
+          <span class="igcall__btn">{PRINT_CALLOUT.button} →</span>
+        </a>
+        <a class="plainlink igcall igcall--email" href={`${SUBSTACK_URL}/subscribe`} target="_blank" rel="noopener">
+          <span class="igcall__label">{EMAIL_CALLOUT.label}</span>
+          <span class="igcall__handle">{EMAIL_CALLOUT.title}</span>
+          <span class="igcall__btn">{EMAIL_CALLOUT.button} →</span>
+        </a>
+      </div>
     </div>
 
     <div class="fullrow divider"><div></div></div>
@@ -117,17 +127,16 @@ const oldTagLinks = Object.fromEntries([['All', '/archive/'], ...[...TAG_SLUGS].
         ))}
       </div>
       <div class="sidestack" style="margin-top:28px;">
+        <a class="plainlink panel panel--recycled" href={url.story(RECYCLED)}>
+          <div class="panel__head">
+            <span class="panel__label"><span class="recycled__icon" aria-hidden="true">♻</span> Recycled Content</span>
+          </div>
+          <div class="panel__body">
+            <div class="recycled__tag">{RECYCLED.tag}</div>
+            <div class="recycled__title">{RECYCLED.title}</div>
+          </div>
+        </a>
         <BlotterPanel client:visible />
-        <a class="plainlink igcall" href={INSTAGRAM_URL} target="_blank" rel="noopener">
-          <span class="igcall__label">{IG_CALLOUT.label}</span>
-          <span class="igcall__handle">@uvobserver</span>
-          <span class="igcall__btn">{IG_CALLOUT.button} →</span>
-        </a>
-        <a class="plainlink igcall igcall--print" href={YIR.product}>
-          <span class="igcall__label">{PRINT_CALLOUT.label}</span>
-          <span class="igcall__handle">{PRINT_CALLOUT.title}</span>
-          <span class="igcall__btn">{PRINT_CALLOUT.button} →</span>
-        </a>
       </div>
     </div>
 
